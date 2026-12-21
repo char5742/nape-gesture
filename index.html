@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Nape Gesture Launcher</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3756dc"/><path d="M9 28V14a4 4 0 0 1 7-2l10 15a3 3 0 0 0 5-2V11" stroke="white" fill="none" stroke-width="4" stroke-linecap="round"/><circle cx="11" cy="29" r="3.6" fill="#ffb066"/></svg><span>Nape Gesture <b>Launcher</b></span></div>
+    <div class="tools"><button id="sample" class="flat" hidden>見本を試す</button><button id="reload" class="outlined" hidden>再読み込み</button><button id="connect" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0zm6 9v4"/></svg><span>USBで接続</span></button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Nape Pro</h1><span id="badge">見本</span></div>
+    <p id="status" role="status">見本で設定を試せます。機器には書き込みません。</p>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <div class="work">
+    <section class="panel board">
+      <div class="section-title"><h2>ボタン配置</h2><small>図または一覧から選択</small></div>
+      <div class="drawing">
+        <svg id="device" viewBox="0 0 1000 280" role="group" aria-label="Nape Proの操作部。M1とM2を左に置いた向き">
+          <image href="./device.svg" width="1000" height="280"/>
+        </svg>
+      </div>
+      <div id="parts" role="group" aria-label="ボタンとダイヤルの一覧"></div>
+    </section>
+    <section class="panel assign">
+      <div class="section-title"><h2>割り当て</h2><span id="chosen" aria-live="polite">04</span></div>
+      <fieldset id="assignment">
+        <legend class="sub">ボタンとボールの組み合わせ</legend>
+        <div id="gestures"></div>
+        <h3>通常の操作</h3>
+        <div id="actions"></div>
+        <div id="mousePanel" class="details" hidden><label for="mouse">マウス操作</label><select id="mouse"></select></div>
+        <div id="keyPanel" class="details" hidden>
+          <div id="mods" role="group" aria-label="修飾キー"></div>
+          <label for="key">キーを選択</label><select id="key"></select>
+          <output id="chord"></output>
+        </div>
+        <p class="hint" id="hint"></p>
+      </fieldset>
+    </section>
+    <section class="panel angles">
+      <div class="angle-settings">
+        <div class="section-title"><h2>設置角度</h2><small>時計回り</small></div>
+        <div id="presets" role="group" aria-label="設置角度の選択"></div>
+        <div class="slider"><input id="angle" type="range" min="0" max="359" step="1" aria-label="角度を調整"><label><input id="degrees" type="number" min="0" max="359" step="1" placeholder="元" aria-label="時計回りの角度">°</label></div>
+        <p class="hint" id="angleHint"></p>
+      </div>
+      <div class="compass" aria-label="設置角度のプレビュー"><img src="./device.svg" alt="本体の設置方向" id="rotating"><b id="heading">元の向き</b></div>
+    </section>
+    <section class="panel scroll">
+      <h2>スクロールの反転</h2>
+      <label><span>左右 <small>X軸</small></span><input id="reverseX" type="checkbox" role="switch"></label>
+      <label><span>上下 <small>Y軸</small></span><input id="reverseY" type="checkbox" role="switch"></label>
+    </section>
+  </div>
+  <aside><b>専用ファームウェアを導入した有線のNape Pro専用です。純正ファームウェアには書き込めません。</b> パソコン版ChromeまたはEdgeから「Nape Touch Compatibility Test」を選択してください。設定を外部に送信することはありません。</aside>
+</main>
+<footer><div class="wrap bottom"><div id="count" role="status"></div><button id="undo" class="flat" disabled>変更を戻す</button><button id="review" class="primary" disabled>変更を確認</button></div></footer>
+<dialog id="diff" aria-labelledby="diffTitle">
+  <h2 id="diffTitle">変更の確認</h2>
+  <p id="diffHint"></p><div id="rows"></div>
+  <div class="dialog-actions"><button class="outlined" id="cancel">編集に戻る</button><button id="save" class="primary" hidden>本体に書き込む</button></div>
+</dialog>
+<noscript>設定画面の表示にはJavaScriptを有効にしてください。</noscript>
+</body>
+</html>
