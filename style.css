@@ -24,6 +24,14 @@ header{background:white;border-bottom:1px solid var(--line)}
 .brand b{font-weight:450;color:#64708a}
 .brand svg{width:36px;flex:none}
 .tools{gap:8px}
+#compatibility{margin-left:auto;margin-right:6px;text-align:right;color:var(--muted);font-size:12px;line-height:1.6}
+#compatibility strong{display:block;color:#35435e;font-weight:600}
+@media(max-width:1030px){
+  .top{flex-wrap:wrap}
+  #compatibility{order:3;text-align:left;width:100%;margin:0;border-top:1px solid var(--line);padding-top:8px}
+  #compatibility strong{display:inline-block;margin-right:12px}
+  #compatibility span{display:inline-block}
+}
 .intro{padding:30px 0 22px;flex-wrap:wrap}
 h1{font-size:31px;line-height:1.25;letter-spacing:-1.2px}
 h2{font-size:17px;line-height:1.5;letter-spacing:.015em}
@@ -48,7 +56,11 @@ h2{font-size:17px;line-height:1.5;letter-spacing:.015em}
 #device g[aria-pressed=true]{fill:#4063e8be;stroke:#98b5ff}
 #device g:focus-visible{stroke:#ffc685;stroke-width:6}
 #device text{font:600 27px ui-monospace,monospace;fill:#f0f3fc;stroke:none;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke}
-#device g[data-part="7"] text,#device g[data-part="8"] text{font-size:29px;stroke:#292c35;stroke-width:3px}
+#device .dial-pad{fill:#252b3a;stroke:#ecf1ff;stroke-width:3;filter:drop-shadow(0 3px 4px #10182b55)}
+#device g:hover .dial-pad,#device g[aria-pressed=true] .dial-pad{fill:var(--blue);stroke:white}
+#device g:focus-visible .dial-pad{stroke:#ffcb81;stroke-width:6}
+#device .turn{fill:none;stroke:white;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media(max-width:540px){#device .dial-pad{r:51px}#device .turn{stroke-width:7}}
 #parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 #parts button{display:flex;align-items:center;gap:9px;min-width:0;border-color:var(--line);padding:10px;position:relative}
 #parts button[aria-pressed=true]{border-color:#5675eb}

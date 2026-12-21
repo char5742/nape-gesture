@@ -63,7 +63,7 @@ function changes(a,b) {
   return list;
 }
 function pick(i) { selected = i; render(); }
-const points = [[264,81],[264,199],[736,81],[736,199],[97,81],[97,199],[864,222],[388,140],[612,140]];
+const points = [[264,81],[264,199],[736,81],[736,199],[97,81],[97,199],[864,222],[404,140],[596,140]];
 const controls = names.map((name,i) => {
   const g = document.createElementNS(svgNS,'g');
   g.setAttribute('tabindex','0');
@@ -80,11 +80,23 @@ const controls = names.map((name,i) => {
     target.setAttribute('r',40);
     target.setAttribute('fill','transparent');
     g.append(target);
+  } else if (i>=7) {
+    // 矢印を周囲ごと押せるようにし、リング本体も選択範囲に残す。
+    const pad=document.createElementNS(svgNS,'circle');
+    pad.setAttribute('class','dial-pad');
+    pad.setAttribute('cx',x);
+    pad.setAttribute('cy',y);
+    pad.setAttribute('r',43);
+    const arrow=document.createElementNS(svgNS,'path');
+    arrow.setAttribute('class','turn');
+    arrow.setAttribute('transform','translate('+x+' '+y+') scale('+(i===7?-1:1)+' 1)');
+    arrow.setAttribute('d','M15 14A21 21 0 1 1 20 -6M20 -22V-5H3');
+    g.append(pad,arrow);
   } else {
     const t = document.createElementNS(svgNS,'text');
     t.setAttribute('x',x);
     t.setAttribute('y',y);
-    t.textContent = i<6 ? name : i===7 ? '↶' : '↷';
+    t.textContent = name;
     g.append(t);
   }
   g.addEventListener('click',()=>pick(i));
